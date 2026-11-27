@@ -21,7 +21,7 @@ export default function Cover({ audioRef }) {
 
     if (audioRef?.current) {
       audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(() => {
+      audioRef.current.play().catch((err) => {
         console.log("Gagal memutar audio:", err);
       });
     }
@@ -29,7 +29,7 @@ export default function Cover({ audioRef }) {
     setTimeout(() => {
       const encodedName = encodeURIComponent(guestName);
       navigate(`/detailundangan?to=${encodedName}`);
-    }, 800);
+    }, 350);
   };
 
   return (

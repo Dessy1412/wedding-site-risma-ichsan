@@ -257,7 +257,8 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  padding: 8% 6% 6% 6%;
+  /* padding: 8% 6% 6% 6%; */
+  padding: 10% 8% 8% 8%;
   text-align: center;
   gap: 0.3rem;
 }
@@ -269,19 +270,23 @@
 }
 .bg-person-name {
   font-family: var(--font-script-secon);
-  font-size: clamp(1.2rem, 4.5vw, 1.7rem);
+  /* font-size: clamp(1.2rem, 4.5vw, 1.7rem); */
+  font-size: clamp(1.45rem, 5.8vw, 2rem);
   color: var(--color-text-light);
   font-weight: 300;
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
+  margin-bottom: 0.4rem;
   line-height: 1.5;
 }
 .bg-person-parent {
   font-family: var(--font-body);
-  font-size: clamp(0.68rem, 2vw, 0.85rem);
+  /* font-size: clamp(0.68rem, 2vw, 0.85rem); */
+  font-size: clamp(0.8rem, 2.7vw, 0.98rem);
   color: var(--color-text-light);
   line-height: 1.4;
   opacity: 0.9;
-  margin-bottom: 0.3rem;
+  /* margin-bottom: 0.3rem; */
+  margin-bottom: 0.5rem;
   max-width: 92%;
   display: block;
   width: 100%;
@@ -300,7 +305,8 @@
   background: transparent;
   border: 1px solid #fffdf5;
   color: var(--color-text-light);
-  padding: 0.25rem 0.8rem;
+  /* padding: 0.25rem 0.8rem; */
+  padding: 0.32rem 0.95rem;
   border-radius: 50px;
   font-family: var(--font-body);
   font-size: clamp(0.65rem, 1.7vw, 0.75rem);
@@ -311,12 +317,17 @@
 .bg-ig-button:hover {
   background-color: rgba(255, 255, 255, 0.15);
 }
-.ig-icon {
+/* .ig-icon {
   font-size: 0.85rem;
+} */
+.ig-icon,
+.bg-ig-button .icon {
+  font-size: 0.95rem;
 }
 .bg-ampersand {
   font-family: var(--font-script-secon);
-  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  /* font-size: clamp(1.5rem, 4vw, 2.5rem); */
+  font-size: clamp(1.8rem, 5.5vw, 2.6rem);
   color: var(--color-text-light);
   font-weight: 300;
   line-height: 1;
@@ -685,6 +696,9 @@
   font-size: 2rem;
   color: var(--color-text-light);
   object-fit: contain;
+}
+.icon {
+  font-size: clamp(0.8rem, 2.7vw, 0.98rem);
 }
 
 /* RSVP */
@@ -1198,9 +1212,9 @@
     opacity: 1;
   }
 }
-.hero-wrapper {
+/* .hero-wrapper {
   animation: heroFadeIn 1.5s ease-out forwards;
-}
+} */
 .hero-subtitle,
 .hero-names-box {
   opacity: 0;

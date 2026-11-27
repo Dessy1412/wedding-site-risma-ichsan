@@ -370,10 +370,12 @@ export default function DetailUndangan() {
             <div className="std-divider-line"></div>
             <div className="std-location-box">
               <p className="std-loc-title">Lokasi Acara</p>
-              <p className="std-loc-name">Avia Scientific Islamic School</p>
+              <p className="std-loc-name">
+                Gg Laskar, RT. 015 RW. 006, Kel. Bojong Pondok Terong, Kec.
+                Cipayung, Depok
+              </p>
               <p className="std-loc-address">
-                Jl. Mandor No.1, Pd. Jaya, Kec. Cipayung, Kota Depok, Jawa Barat
-                16438
+                Rumah gerbang Hijau dibawah Sutet Laskar
               </p>
             </div>
             <a
