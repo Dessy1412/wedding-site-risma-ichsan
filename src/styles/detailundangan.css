@@ -259,7 +259,7 @@
   box-sizing: border-box;
   padding: 10% 8% 8% 8%;
   text-align: center;
-  gap: 0.4rem;
+  gap: 0.3rem;
 }
 .bg-person-block {
   width: 100%;
@@ -273,18 +273,18 @@
   color: var(--color-text-light);
   font-weight: 300;
   margin-bottom: 0.4rem;
-  line-height: 1.35;
+  line-height: 1.5;
 }
 .bg-person-parent {
   font-family: var(--font-body);
   font-size: clamp(0.8rem, 2.7vw, 0.98rem);
   color: var(--color-text-light);
-  line-height: 1.45;
+  line-height: 1.4;
   opacity: 0.95;
   margin-bottom: 0.5rem;
   display: block;
   width: 100%;
-  max-width: 275px;
+  max-width: 235px;
   margin-left: auto;
   margin-right: auto;
   white-space: normal !important;
@@ -302,7 +302,7 @@
   padding: 0.32rem 0.95rem;
   border-radius: 50px;
   font-family: var(--font-body);
-  font-size: clamp(0.75rem, 2.3vw, 0.88rem);
+  font-size: clamp(0.65rem, 1.7vw, 0.75rem);
   text-decoration: none;
   gap: 0.4rem;
   transition: all 0.3s ease;
@@ -320,7 +320,7 @@
   color: var(--color-text-light);
   font-weight: 300;
   line-height: 1;
-  margin: 0.2rem 0;
+  margin: 0.1rem 0;
 }
 
 /* Save The Date */
@@ -334,6 +334,8 @@
   box-sizing: border-box;
   overflow: hidden;
   text-align: center;
+  position: relative;
+  z-index: 999;
 }
 .std-main-title {
   font-family: var(--font-script-secon);
@@ -513,6 +515,8 @@
   background-color: var(--color-background);
   box-sizing: border-box;
   overflow: hidden;
+  position: relative;
+  z-index: 999;
 }
 .wg-hero-wrapper {
   position: relative;
@@ -693,6 +697,8 @@
   padding: 2rem 1rem;
   background-color: var(--color-background);
   box-sizing: border-box;
+  position: relative;
+  z-index: 999;
 }
 .rsvp-top-row {
   display: flex;
@@ -902,6 +908,8 @@
   padding: 2rem 1rem;
   background-color: var(--color-background);
   box-sizing: border-box;
+  position: relative;
+  z-index: 999;
 }
 .closing-bg-wrapper {
   position: relative;
@@ -974,7 +982,7 @@
   letter-spacing: 0.05em;
 }
 
-/* Footer Section */
+/* footer section */
 .footer-section {
   display: flex;
   flex-direction: column;
