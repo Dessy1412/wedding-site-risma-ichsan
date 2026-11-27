@@ -138,7 +138,7 @@
   letter-spacing: 0.1em;
 }
 
-/* Section  Surah */
+/* Section Surah */
 .quran-container {
   display: flex;
   justify-content: center;
@@ -257,10 +257,9 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  /* padding: 8% 6% 6% 6%; */
   padding: 10% 8% 8% 8%;
   text-align: center;
-  gap: 0.3rem;
+  gap: 0.4rem;
 }
 .bg-person-block {
   width: 100%;
@@ -270,27 +269,22 @@
 }
 .bg-person-name {
   font-family: var(--font-script-secon);
-  /* font-size: clamp(1.2rem, 4.5vw, 1.7rem); */
   font-size: clamp(1.45rem, 5.8vw, 2rem);
   color: var(--color-text-light);
   font-weight: 300;
-  /* margin-bottom: 1rem; */
   margin-bottom: 0.4rem;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 .bg-person-parent {
   font-family: var(--font-body);
-  /* font-size: clamp(0.68rem, 2vw, 0.85rem); */
   font-size: clamp(0.8rem, 2.7vw, 0.98rem);
   color: var(--color-text-light);
-  line-height: 1.4;
-  opacity: 0.9;
-  /* margin-bottom: 0.3rem; */
+  line-height: 1.45;
+  opacity: 0.95;
   margin-bottom: 0.5rem;
-  max-width: 92%;
   display: block;
   width: 100%;
-  max-width: 230px;
+  max-width: 275px;
   margin-left: auto;
   margin-right: auto;
   white-space: normal !important;
@@ -305,11 +299,10 @@
   background: transparent;
   border: 1px solid #fffdf5;
   color: var(--color-text-light);
-  /* padding: 0.25rem 0.8rem; */
   padding: 0.32rem 0.95rem;
   border-radius: 50px;
   font-family: var(--font-body);
-  font-size: clamp(0.65rem, 1.7vw, 0.75rem);
+  font-size: clamp(0.75rem, 2.3vw, 0.88rem);
   text-decoration: none;
   gap: 0.4rem;
   transition: all 0.3s ease;
@@ -317,21 +310,17 @@
 .bg-ig-button:hover {
   background-color: rgba(255, 255, 255, 0.15);
 }
-/* .ig-icon {
-  font-size: 0.85rem;
-} */
 .ig-icon,
 .bg-ig-button .icon {
   font-size: 0.95rem;
 }
 .bg-ampersand {
   font-family: var(--font-script-secon);
-  /* font-size: clamp(1.5rem, 4vw, 2.5rem); */
   font-size: clamp(1.8rem, 5.5vw, 2.6rem);
   color: var(--color-text-light);
   font-weight: 300;
   line-height: 1;
-  margin: 0.1rem 0;
+  margin: 0.2rem 0;
 }
 
 /* Save The Date */
@@ -345,8 +334,6 @@
   box-sizing: border-box;
   overflow: hidden;
   text-align: center;
-  position: relative;
-  z-index: 999;
 }
 .std-main-title {
   font-family: var(--font-script-secon);
@@ -412,6 +399,7 @@
   font-weight: 600;
   margin-top: -1rem;
 }
+
 /* Event Card */
 .std-event-card {
   width: 100%;
@@ -525,8 +513,6 @@
   background-color: var(--color-background);
   box-sizing: border-box;
   overflow: hidden;
-  position: relative;
-  z-index: 999;
 }
 .wg-hero-wrapper {
   position: relative;
@@ -562,7 +548,6 @@
   margin-top: 0rem;
   margin-bottom: 35%;
 }
-
 .wg-description {
   font-family: var(--font-body);
   font-size: clamp(0.7rem, 1.8vw, 0.82rem);
@@ -592,6 +577,16 @@
   opacity: 0.9;
   transform: translateY(-2px);
 }
+.wg-toggle-btn.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.9);
+  pointer-events: none;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
 .wg-cards-container {
   display: flex;
   flex-direction: column;
@@ -602,20 +597,6 @@
   padding: 2rem 1.2rem;
   border-radius: 20px;
   box-sizing: border-box;
-}
-.wg-toggle-btn.fade-out {
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(0.9);
-  transition: all 0.3s ease;
-  pointer-events: none;
-  height: 0;
-  padding: 0;
-  margin: 0;
-  border: none;
-}
-.wg-toggle-btn {
-  transition: all 0.3s ease;
 }
 .wg-card {
   background-color: var(--color-primary);
@@ -712,16 +693,6 @@
   padding: 2rem 1rem;
   background-color: var(--color-background);
   box-sizing: border-box;
-  position: relative;
-  z-index: 999;
-}
-
-/* Gambar Amplop RSVP */
-.rsvp-image-wrapper {
-  position: relative;
-  width: 100%;
-  text-align: center;
-  margin-bottom: 1.5rem;
 }
 .rsvp-top-row {
   display: flex;
@@ -731,25 +702,22 @@
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
-
 .rsvp-image-wrapper {
+  position: relative;
   flex: 1;
   max-width: 50%;
   text-align: center;
 }
-
 .rsvp-envelope-img {
   width: 100%;
   height: auto;
   display: block;
   object-fit: contain;
 }
-
 .rsvp-header-text {
   flex: 1;
   text-align: center;
 }
-
 .rsvp-title {
   font-family: var(--font-script-secon);
   font-size: clamp(2rem, 5vw, 2.6rem);
@@ -855,25 +823,21 @@
 .rsvp-wishes-scroll-container::-webkit-scrollbar {
   width: 5px;
 }
-
 .rsvp-wishes-scroll-container::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.03);
   border-radius: 10px;
 }
-
 .rsvp-wishes-scroll-container::-webkit-scrollbar-thumb {
   background: var(--color-primary);
   opacity: 0.5;
   border-radius: 10px;
 }
-
 .rsvp-wishes-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   width: 100%;
 }
-
 .rsvp-wish-card {
   background-color: var(--color-background);
   border: 1px solid rgba(88, 94, 69, 0.2);
@@ -883,21 +847,18 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   text-align: left;
 }
-
 .rsvp-wish-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.4rem;
 }
-
 .rsvp-wish-name {
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 600;
   color: black;
 }
-
 .rsvp-badge {
   font-family: var(--font-body);
   font-size: 0.68rem;
@@ -906,17 +867,14 @@
   border-radius: 50px;
   letter-spacing: 0.03em;
 }
-
 .badge-hadir {
   background-color: #d4edda;
   color: #155724;
 }
-
 .badge-tidakhadir {
   background-color: #f8d7da;
   color: #721c24;
 }
-
 .rsvp-wish-msg {
   font-family: var(--font-body);
   font-size: 0.78rem;
@@ -924,7 +882,6 @@
   line-height: 1.4;
   opacity: 0.9;
 }
-
 .rsvp-empty-text {
   text-align: center;
   font-family: var(--font-body);
@@ -945,8 +902,6 @@
   padding: 2rem 1rem;
   background-color: var(--color-background);
   box-sizing: border-box;
-  position: relative;
-  z-index: 999;
 }
 .closing-bg-wrapper {
   position: relative;
@@ -1019,7 +974,7 @@
   letter-spacing: 0.05em;
 }
 
-/* footer section */
+/* Footer Section */
 .footer-section {
   display: flex;
   flex-direction: column;
@@ -1033,7 +988,6 @@
   color: var(--color-text-light);
   box-sizing: border-box;
 }
-
 .footer-made {
   font-size: 0.85rem;
   letter-spacing: 4px;
@@ -1041,7 +995,6 @@
   font-family: "Cormorant Garamond", serif;
   opacity: 0.8;
 }
-
 .footer-brand {
   font-size: 1.3rem;
   font-family: "Cormorant Garamond", serif;
@@ -1049,14 +1002,12 @@
   margin-bottom: 10px;
   opacity: 0.8;
 }
-
 .footer-socials {
   display: flex;
   justify-content: center;
   gap: 18px;
   margin-bottom: 10px;
 }
-
 .footer-brand span {
   font-size: 1.3rem;
   font-family: "Cormorant Garamond", serif;
@@ -1065,7 +1016,6 @@
   vertical-align: middle;
   opacity: 0.8;
 }
-
 .footer-icon {
   width: 30px;
   height: 30px;
@@ -1078,7 +1028,6 @@
   font-size: 1rem;
   text-decoration: none;
 }
-
 .footer-contact {
   max-width: 300px;
   margin: 0 auto 20px;
@@ -1108,7 +1057,6 @@
   .hero-groom {
     font-size: 3rem !important;
   }
-
   .hero-ampersand {
     font-size: 1.8rem !important;
   }
@@ -1138,6 +1086,7 @@
     padding: 0.3rem 1rem !important;
   }
 }
+
 @media screen and (max-width: 380px) {
   .bg-card-content {
     padding-top: 10%;
@@ -1203,7 +1152,7 @@
   transform: translateY(0);
 }
 
-/* --- ANIMASI HERO SECTION  --- */
+/* --- ANIMASI HERO SECTION --- */
 @keyframes heroFadeIn {
   from {
     opacity: 0;
@@ -1212,19 +1161,16 @@
     opacity: 1;
   }
 }
-/* .hero-wrapper {
-  animation: heroFadeIn 1.5s ease-out forwards;
-} */
-.hero-subtitle,
-.hero-names-box {
+.hero-container.is-visible .hero-subtitle,
+.hero-container.is-visible .hero-names-box {
   opacity: 0;
   animation: heroFadeIn 1.4s ease-out 0.3s forwards;
 }
-.hero-date-box {
+.hero-container.is-visible .hero-date-box {
   opacity: 0;
   animation: heroFadeIn 1.4s ease-out 0.6s forwards;
 }
-.hero-initials {
+.hero-container.is-visible .hero-initials {
   opacity: 0;
   animation: heroFadeIn 1.4s ease-out 0.9s forwards;
 }
@@ -1256,7 +1202,7 @@
   animation: quranSlideDown 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
 }
 
-/* --- ANIMASI BRIDE & GROOM SECTION  --- */
+/* --- ANIMASI BRIDE & GROOM SECTION --- */
 @keyframes bgSlideDown {
   from {
     opacity: 0;
@@ -1287,28 +1233,6 @@
   animation: bgSlideDown 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
 }
 
-/* --- ANIMASI SAVE THE DATE SECTION --- */
-@keyframes stdSlideDownSlow {
-  from {
-    opacity: 0;
-    transform: translateY(-25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.std-container.is-visible .std-main-title {
-  animation: stdSlideDownSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.std-container.is-visible .std-countdown-wrapper {
-  opacity: 0;
-  animation: stdSlideDownSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
-}
-.std-container.is-visible .std-event-card {
-  opacity: 0;
-  animation: stdSlideDownSlow 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
-}
 /* --- ANIMASI SAVE THE DATE SECTION --- */
 @keyframes stdSlideDownSlow {
   from {
@@ -1373,6 +1297,7 @@
 .wg-container.is-visible .wg-toggle-btn {
   animation: buttonPulse 2s infinite ease-in-out;
 }
+
 /* --- ANIMASI ZIGZAG UNTUK KARTU-KARTU REKENING --- */
 @keyframes slideFromLeft {
   from {
@@ -1402,13 +1327,12 @@
   opacity: 0;
   animation: slideFromRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
 }
-.wg-cards-container .wg-cards-container .wg-card:nth-child(3),
 .wg-cards-container .wg-card:nth-child(3) {
   opacity: 0;
-  animation: slideFromLeft 2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
+  animation: slideFromLeft 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
 }
 
-/* --- ANIMASI RSVP & WISHES SECTION  --- */
+/* --- ANIMASI RSVP & WISHES SECTION --- */
 @keyframes rsvpSlideDownSlow {
   from {
     opacity: 0;

@@ -24,39 +24,71 @@ export default function DetailUndangan() {
   const [wishes, setWishes] = useState([]);
 
   // --- 1. SINGLE INTERSECTION OBSERVER DENGAN TIMEOUT (OPTIMASI PERFORMA) ---
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     const sections = document.querySelectorAll(
+  //       ".detail-undangan-wrapper section",
+  //     );
+
+  //     const observerOptions = {
+  //       root: null,
+  //       rootMargin: "0px",
+  //       threshold: 0.15,
+  //     };
+
+  //     const observerCallback = (entries, observer) => {
+  //       entries.forEach((entry) => {
+  //         if (entry.isIntersecting) {
+  //           entry.target.classList.add("is-visible");
+  //         }
+  //       });
+  //     };
+
+  //     const observer = new IntersectionObserver(
+  //       observerCallback,
+  //       observerOptions,
+  //     );
+
+  //     sections.forEach((sec) => observer.observe(sec));
+
+  //     return () => {
+  //       sections.forEach((sec) => observer.unobserve(sec));
+  //     };
+  //   }, 100);
+
+  //   return () => clearTimeout(timer);
+  // }, []);
+  // Reset scroll ke paling atas saat masuk ke halaman detail
+  // Reset scroll ke paling atas saat masuk ke halaman detail
   useEffect(() => {
-    const timer = setTimeout(() => {
-      const sections = document.querySelectorAll(
-        ".detail-undangan-wrapper section",
-      );
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
 
-      const observerOptions = {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.15,
-      };
+  // --- 1. SINGLE INTERSECTION OBSERVER ---
+  useEffect(() => {
+    const sections = document.querySelectorAll(
+      ".detail-undangan-wrapper section",
+    );
 
-      const observerCallback = (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
           }
         });
-      };
+      },
+      {
+        root: null,
+        rootMargin: "0px 0px -10% 0px",
+        threshold: 0.1,
+      },
+    );
 
-      const observer = new IntersectionObserver(
-        observerCallback,
-        observerOptions,
-      );
+    sections.forEach((sec) => observer.observe(sec));
 
-      sections.forEach((sec) => observer.observe(sec));
-
-      return () => {
-        sections.forEach((sec) => observer.unobserve(sec));
-      };
-    }, 100);
-
-    return () => clearTimeout(timer);
+    return () => observer.disconnect();
   }, []);
 
   // --- 2. AUDIO AUTOPLAY & LIFECYCLE ---
@@ -136,7 +168,7 @@ export default function DetailUndangan() {
   });
 
   useEffect(() => {
-    const targetDate = new Date("2027-01-09T00:00:00").getTime();
+    const targetDate = new Date("2027-01-09T08:00:00+07:00").getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
@@ -209,7 +241,7 @@ export default function DetailUndangan() {
             src="/images/bghero.webp"
             alt="Hero Background Undangan"
             className="hero-image"
-            loading="lazy"
+            // loading="lazy"
           />
           <div className="hero-content">
             <div className="hero-names-box">
@@ -237,7 +269,7 @@ export default function DetailUndangan() {
             src="/images/bgquran.webp"
             alt="Quran Background"
             className="quran-image"
-            loading="lazy"
+            // loading="lazy"
           />
           <div className="quran-content">
             <div className="quran-initials">RI</div>
@@ -269,7 +301,7 @@ export default function DetailUndangan() {
             src="/images/bgbride.webp"
             alt="Bride and Groom Background"
             className="bg-card-image"
-            loading="lazy"
+            // loading="lazy"
           />
           <div className="bg-card-content">
             <div className="bg-person-block bride-block">
@@ -319,7 +351,7 @@ export default function DetailUndangan() {
             src="/images/countdown.webp"
             alt="Countdown Frame"
             className="std-countdown-image"
-            loading="lazy"
+            // loading="lazy"
           />
           <div className="std-countdown-content">
             <div className="std-timer-row">
