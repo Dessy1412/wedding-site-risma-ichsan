@@ -681,6 +681,17 @@
   animation: fadeUpCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes fadeUpCard {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .wg-card-header {
   display: flex;
   justify-content: space-between;
@@ -1171,149 +1182,6 @@
   line-height: 1.8;
   opacity: 0.85;
   font-family: var(--font-body);
-}
-
-/* Animasi Scroll Section */
-.detail-undangan-wrapper section {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.detail-undangan-wrapper section.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* --- ANIMASI TEKS RINGAN & AMAN UNTUK LAYOUT --- */
-@keyframes fadeOnly {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes textLift {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes gentlePulseBtn {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.03);
-  }
-}
-
-@keyframes fadeUpCard {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* 1. Hero: pakai fadeOnly agar posisi translate3d(-50%, ...) tidak geser */
-.hero-container.is-visible .hero-names-box {
-  animation: fadeOnly 0.6s ease-out 0.08s both;
-}
-.hero-container.is-visible .hero-date-box {
-  animation: fadeOnly 0.6s ease-out 0.18s both;
-}
-.hero-container.is-visible .hero-initials {
-  animation: fadeOnly 0.6s ease-out 0.24s both;
-}
-
-/* 2. Quran */
-.quran-container.is-visible .quran-initials {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-.quran-container.is-visible .quran-text {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
-.quran-container.is-visible .quran-source {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-}
-
-/* 3. Bride & Groom */
-.bg-section-container.is-visible .bg-main-title {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-}
-.bg-section-container.is-visible .bg-opening-text {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-}
-.bg-section-container.is-visible .bride-block {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
-}
-.bg-section-container.is-visible .bg-ampersand {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-}
-.bg-section-container.is-visible .groom-block {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
-}
-
-/* 4. Save The Date */
-.std-container.is-visible .std-main-title {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-}
-.std-container.is-visible .std-timer-row {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-}
-.std-container.is-visible .std-event-card {
-  animation: textLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
-}
-
-/* 5. Wedding Gift */
-.wg-container.is-visible .wg-main-title {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
-}
-.wg-container.is-visible .wg-description {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
-}
-.wg-container.is-visible .wg-toggle-btn:not(.fade-out) {
-  animation:
-    textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both,
-    gentlePulseBtn 2.4s ease-in-out 0.85s infinite;
-}
-
-.wg-cards-container .wg-card:nth-child(2) {
-  animation-delay: 0.1s;
-}
-.wg-cards-container .wg-card:nth-child(3) {
-  animation-delay: 0.2s;
-}
-
-/* 6. RSVP */
-.rsvp-container.is-visible .rsvp-title,
-.rsvp-container.is-visible .rsvp-subtitle {
-  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-.rsvp-container.is-visible .rsvp-form {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
-.rsvp-container.is-visible .rsvp-wishes-scroll-container {
-  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-}
-
-/* 7. Closing: pakai fadeOnly agar posisi tengah tetap presisi */
-.closing-container.is-visible .closing-content {
-  animation: fadeOnly 0.65s ease-out 0.1s both;
 }
 
 @media screen and (min-width: 768px) {

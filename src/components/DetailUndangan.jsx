@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { motion } from "framer-motion";
 import "../styles/detailundangan.css";
 import { addRSVP, listenRSVP } from "../services/rsvpService";
 import {
@@ -13,6 +14,20 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
+const scrollFade = {
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
+  transition: { duration: 0.55, ease: "easeOut" },
+  viewport: { once: true, amount: "some" },
+};
+
+const scrollTextUp = {
+  initial: { opacity: 0, y: 12 },
+  whileInView: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  viewport: { once: true, amount: "some" },
+};
+
 export default function DetailUndangan() {
   const audioRef = useRef(null);
   const [showGift, setShowGift] = useState(false);
@@ -23,46 +38,15 @@ export default function DetailUndangan() {
   const [status, setStatus] = useState("");
   const [wishes, setWishes] = useState([]);
 
-  // --- 1. PASTIKAN SELALU MULAI DARI PALING ATAS (HERO) ---
+  // --- 1. SELALU MULAI DARI PALING ATAS (HERO) ---
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-
-    const sections = document.querySelectorAll(
-      ".detail-undangan-wrapper section",
-    );
-
-    const hero = document.querySelector(".hero-container");
-    if (hero) hero.classList.add("is-visible");
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px -5% 0px",
-        threshold: 0.05,
-      },
-    );
-
-    sections.forEach((sec) => {
-      if (!sec.classList.contains("hero-container")) {
-        observer.observe(sec);
-      }
-    });
-
-    return () => observer.disconnect();
   }, []);
 
-  // --- 2. AUDIO AUTOPLAY & LIFECYCLE ---
+  // --- 2. AUDIO AUTOPLAY ---
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current
@@ -70,8 +54,7 @@ export default function DetailUndangan() {
         .then(() => {
           setIsPlaying(true);
         })
-        .catch((err) => {
-          console.log("Autoplay dicegah browser:", err);
+        .catch(() => {
           setIsPlaying(false);
         });
     }
@@ -172,7 +155,7 @@ export default function DetailUndangan() {
     alert("Berhasil disalin ke clipboard!");
   };
 
-  // --- 5. TAB VISIBILITY CHANGE (PAUSE/PLAY MUSIC) ---
+  // --- 5. TAB VISIBILITY CHANGE ---
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (!audioRef || !audioRef.current) return;
@@ -186,8 +169,7 @@ export default function DetailUndangan() {
           .then(() => {
             setIsPlaying(true);
           })
-          .catch((err) => {
-            console.log("Autoplay dicegah oleh browser:", err);
+          .catch(() => {
             setIsPlaying(false);
           });
       }
@@ -197,11 +179,10 @@ export default function DetailUndangan() {
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [audioRef]);
+  }, []);
 
   return (
     <div className="detail-undangan-wrapper">
-      {/* music */}
       <audio ref={audioRef} src="/images/music.mp3" loop />
       <button onClick={toggleMusic} className="music-btn">
         {isPlaying ? <FaPause /> : <FaMusic />}
@@ -217,20 +198,32 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="hero-content">
-            <div className="hero-names-box">
+            <motion.div className="hero-names-box" {...scrollFade}>
               <p className="hero-subtitle">THE WEDDING OF</p>
               <h1 className="hero-bride">Risma</h1>
-              <span className="hero-ampersand">&</span>
+              <span className="hero-ampersand">&amp;</span>
               <h1 className="hero-groom">Ikhsan</h1>
-            </div>
-            <div className="hero-date-box">
+            </motion.div>
+            <motion.div
+              className="hero-date-box"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
+              viewport={{ once: true, amount: "some" }}
+            >
               <span className="hero-date-day">09</span>
               <span className="hero-date-month">Januari</span>
               <span className="hero-date-year">2027</span>
-            </div>
-            <div className="hero-initials">
+            </motion.div>
+            <motion.div
+              className="hero-initials"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
+              viewport={{ once: true, amount: "some" }}
+            >
               <span>RI</span>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -245,21 +238,45 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="quran-content">
-            <div className="quran-initials">RI</div>
-            <p className="quran-text">
+            <motion.div className="quran-initials" {...scrollTextUp}>
+              RI
+            </motion.div>
+            <motion.p
+              className="quran-text"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, amount: "some" }}
+            >
               &quot;Dan di antara tanda-tanda (kebesaran)-Nyalah ialah Dia
               menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar
               kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan
               di antaramu rasa kasih dan sayang.&quot;
-            </p>
-            <p className="quran-source">Q.S Ar-Rum : 21</p>
+            </motion.p>
+            <motion.p
+              className="quran-source"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.18,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, amount: "some" }}
+            >
+              Q.S Ar-Rum : 21
+            </motion.p>
           </div>
         </div>
       </section>
 
       {/* Bride Groom Section */}
       <section className="bg-section-container">
-        <div className="bg-header-box">
+        <motion.div className="bg-header-box" {...scrollTextUp}>
           <h2 className="bg-main-title">Bride &amp; Groom</h2>
           <p className="bg-opening-text">
             Assalamu’alaikum Warahmatullahi Wabarakatuh
@@ -268,7 +285,7 @@ export default function DetailUndangan() {
             berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi
             pernikahan kami.
           </p>
-        </div>
+        </motion.div>
         <div className="bg-card-wrapper">
           <img
             src="/images/bgbride.webp"
@@ -277,7 +294,10 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="bg-card-content">
-            <div className="bg-person-block bride-block">
+            <motion.div
+              className="bg-person-block bride-block"
+              {...scrollTextUp}
+            >
               <h3 className="bg-person-name">Risma Indriyani, S. Pd.</h3>
               <p className="bg-person-parent">
                 Anak Kedua dari
@@ -293,9 +313,31 @@ export default function DetailUndangan() {
                 <FaInstagram className="icon" />
                 @rismaindriiyanii
               </a>
-            </div>
-            <div className="bg-ampersand">&amp;</div>
-            <div className="bg-person-block groom-block">
+            </motion.div>
+            <motion.div
+              className="bg-ampersand"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, amount: "some" }}
+            >
+              &amp;
+            </motion.div>
+            <motion.div
+              className="bg-person-block groom-block"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, amount: "some" }}
+            >
               <h3 className="bg-person-name">Muhamad Ichsan, S.P.</h3>
               <p className="bg-person-parent">
                 Anak Kedua dari
@@ -311,14 +353,16 @@ export default function DetailUndangan() {
                 <FaInstagram className="icon" />
                 @isan_alfatih
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* Save The Date */}
       <section className="std-container">
-        <h2 className="std-main-title">Save The Date</h2>
+        <motion.h2 className="std-main-title" {...scrollTextUp}>
+          Save The Date
+        </motion.h2>
         <div className="std-countdown-wrapper">
           <img
             src="/images/countdown.webp"
@@ -327,7 +371,7 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="std-countdown-content">
-            <div className="std-timer-row">
+            <motion.div className="std-timer-row" {...scrollTextUp}>
               <div className="std-time-box">
                 <span className="std-number">{timeLeft.days}</span>
                 <span className="std-label">DAYS</span>
@@ -347,12 +391,12 @@ export default function DetailUndangan() {
                 <span className="std-number">{timeLeft.seconds}</span>
                 <span className="std-label">SECS</span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
-        {/* Event Section  */}
-        <div className="std-event-card">
+        {/* Event Section */}
+        <motion.div className="std-event-card" {...scrollTextUp}>
           <div className="std-card-inner-border">
             <div className="std-event-section">
               <h3 className="std-event-title">AKAD NIKAH</h3>
@@ -392,7 +436,7 @@ export default function DetailUndangan() {
               Buka Google Maps
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Wedding gift */}
@@ -405,18 +449,40 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="wg-hero-content">
-            <h2 className="wg-main-title">Wedding Gift</h2>
-            <p className="wg-description">
+            <motion.h2 className="wg-main-title" {...scrollTextUp}>
+              Wedding Gift
+            </motion.h2>
+            <motion.p
+              className="wg-description"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              viewport={{ once: true, amount: "some" }}
+            >
               Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
               Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi
               kado secara cashless.
-            </p>
-            <button
-              className={`wg-toggle-btn ${hideBtn ? "fade-out" : ""}`}
-              onClick={handleShowGift}
-            >
-              <FaMoneyCheckAlt className="icon" /> Klik Disini
-            </button>
+            </motion.p>
+            {!hideBtn && (
+              <motion.button
+                className="wg-toggle-btn"
+                onClick={handleShowGift}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                viewport={{ once: true, amount: "some" }}
+              >
+                <FaMoneyCheckAlt className="icon" /> Klik Disini
+              </motion.button>
+            )}
           </div>
         </div>
 
@@ -508,14 +574,18 @@ export default function DetailUndangan() {
               decoding="async"
             />
           </div>
-          <div className="rsvp-header-text">
+          <motion.div className="rsvp-header-text" {...scrollTextUp}>
             <h2 className="rsvp-title">Wishes</h2>
             <p className="rsvp-subtitle">
               Berikan doa dan ucapan terbaik untuk kami.
             </p>
-          </div>
+          </motion.div>
         </div>
-        <form className="rsvp-form" onSubmit={handleSubmit}>
+        <motion.form
+          className="rsvp-form"
+          onSubmit={handleSubmit}
+          {...scrollTextUp}
+        >
           <div className="rsvp-input-group">
             <input
               type="text"
@@ -556,7 +626,7 @@ export default function DetailUndangan() {
           <button type="submit" className="rsvp-submit-btn">
             Kirim Ucapan
           </button>
-        </form>
+        </motion.form>
         <div className="rsvp-wishes-scroll-container">
           <div className="rsvp-wishes-list">
             {wishes.length === 0 ? (
@@ -595,7 +665,7 @@ export default function DetailUndangan() {
             className="closing-bg-image"
             decoding="async"
           />
-          <div className="closing-content">
+          <motion.div className="closing-content" {...scrollFade}>
             <h2 className="closing-title">Terima Kasih</h2>
             <p className="closing-desc">
               Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila
@@ -609,7 +679,7 @@ export default function DetailUndangan() {
               <p className="closing-label">Kami yang berbahagia</p>
               <h3 className="closing-names">Risma &amp; Ichsan</h3>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
