@@ -24,6 +24,7 @@
 
 .cover-header {
   margin-top: 1rem;
+  animation: fadeInDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cover-subtitle {
@@ -85,6 +86,7 @@
 
 .cover-guest-section {
   margin-bottom: 1rem;
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 .cover-guest-salutation {
@@ -108,15 +110,13 @@
   color: var(--color-text);
   opacity: 0.7;
 }
-
-/* Sembunyikan teks sementara (< 350ms) sampai font siap */
+/* 
 .cover-container.is-loading .cover-header,
 .cover-container.is-loading .cover-guest-section,
 .cover-container.is-loading .cover-instruction {
   opacity: 0;
 }
 
-/* Jalankan animasi hanya setelah font siap */
 .cover-container.is-ready .cover-header {
   animation: fadeInDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -144,6 +144,37 @@
   from {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+} */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
