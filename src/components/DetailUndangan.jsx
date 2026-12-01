@@ -14,24 +14,25 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-const heroFade = (delay = 0) => ({
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.45, delay, ease: "easeOut" },
-});
-
-const scrollFade = (delay = 0) => ({
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  transition: { duration: 0.45, delay, ease: "easeOut" },
-  viewport: { once: true, amount: "some" },
-});
-
-const scrollTextSoft = (delay = 0) => ({
-  initial: { opacity: 0, y: 8 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] },
-  viewport: { once: true, amount: "some" },
+// Animasi teks saat pertama kali masuk viewport
+const textReveal = (delay = 0) => ({
+  initial: {
+    opacity: 0,
+    y: 25,
+  },
+  whileInView: {
+    opacity: 1,
+    y: 0,
+  },
+  transition: {
+    duration: 0.8,
+    delay,
+    ease: [0.22, 1, 0.36, 1],
+  },
+  viewport: {
+    once: true,
+    amount: "some",
+  },
 });
 
 export default function DetailUndangan() {
@@ -210,18 +211,34 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="hero-content">
-            <motion.div className="hero-names-box" {...heroFade(0.05)}>
-              <p className="hero-subtitle">THE WEDDING OF</p>
-              <h1 className="hero-bride">Risma</h1>
-              <span className="hero-ampersand">&amp;</span>
-              <h1 className="hero-groom">Ikhsan</h1>
-            </motion.div>
-            <motion.div className="hero-date-box" {...heroFade(0.12)}>
-              <span className="hero-date-day">09</span>
-              <span className="hero-date-month">Januari</span>
-              <span className="hero-date-year">2027</span>
-            </motion.div>
-            <motion.div className="hero-initials" {...heroFade(0.18)}>
+            <div className="hero-names-box">
+              <motion.p className="hero-subtitle" {...textReveal(0.05)}>
+                THE WEDDING OF
+              </motion.p>
+              <motion.h1 className="hero-bride" {...textReveal(0.12)}>
+                Risma
+              </motion.h1>
+              <motion.span className="hero-ampersand" {...textReveal(0.18)}>
+                &amp;
+              </motion.span>
+              <motion.h1 className="hero-groom" {...textReveal(0.24)}>
+                Ikhsan
+              </motion.h1>
+            </div>
+
+            <div className="hero-date-box">
+              <motion.span className="hero-date-day" {...textReveal(0.1)}>
+                09
+              </motion.span>
+              <motion.span className="hero-date-month" {...textReveal(0.16)}>
+                Januari
+              </motion.span>
+              <motion.span className="hero-date-year" {...textReveal(0.22)}>
+                2027
+              </motion.span>
+            </div>
+
+            <motion.div className="hero-initials" {...textReveal(0.28)}>
               <span>RI</span>
             </motion.div>
           </div>
@@ -238,16 +255,16 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="quran-content">
-            <motion.div className="quran-initials" {...scrollTextSoft(0)}>
+            <motion.div className="quran-initials" {...textReveal(0)}>
               RI
             </motion.div>
-            <motion.p className="quran-text" {...scrollTextSoft(0.06)}>
+            <motion.p className="quran-text" {...textReveal(0.08)}>
               &quot;Dan di antara tanda-tanda (kebesaran)-Nyalah ialah Dia
               menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar
               kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan
               di antaramu rasa kasih dan sayang.&quot;
             </motion.p>
-            <motion.p className="quran-source" {...scrollTextSoft(0.12)}>
+            <motion.p className="quran-source" {...textReveal(0.14)}>
               Q.S Ar-Rum : 21
             </motion.p>
           </div>
@@ -256,16 +273,19 @@ export default function DetailUndangan() {
 
       {/* Bride Groom Section */}
       <section className="bg-section-container">
-        <motion.div className="bg-header-box" {...scrollTextSoft(0)}>
-          <h2 className="bg-main-title">Bride &amp; Groom</h2>
-          <p className="bg-opening-text">
+        <div className="bg-header-box">
+          <motion.h2 className="bg-main-title" {...textReveal(0)}>
+            Bride &amp; Groom
+          </motion.h2>
+          <motion.p className="bg-opening-text" {...textReveal(0.08)}>
             Assalamu’alaikum Warahmatullahi Wabarakatuh
             <br />
             Maha Suci Allah yang telah menciptakan makhluk-Nya
             berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi
             pernikahan kami.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
+
         <div className="bg-card-wrapper">
           <img
             src="/images/bgbride.webp"
@@ -274,12 +294,11 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="bg-card-content">
-            <motion.div
-              className="bg-person-block bride-block"
-              {...scrollTextSoft(0)}
-            >
-              <h3 className="bg-person-name">Risma Indriyani, S. Pd.</h3>
-              <p className="bg-person-parent">
+            <div className="bg-person-block bride-block">
+              <motion.h3 className="bg-person-name" {...textReveal(0)}>
+                Risma Indriyani, S. Pd.
+              </motion.h3>
+              <p className="bg-person-parent" {...textReveal(0.08)}>
                 Anak Kedua dari
                 <br />
                 Bapak Rosadi &amp; Ibu Maimunah (Alm)
@@ -289,20 +308,22 @@ export default function DetailUndangan() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-ig-button"
+                {...textReveal(0.14)}
               >
                 <FaInstagram className="icon" />
                 @rismaindriiyanii
               </a>
-            </motion.div>
-            <motion.div className="bg-ampersand" {...scrollTextSoft(0.06)}>
+            </div>
+
+            <motion.div className="bg-ampersand" {...textReveal(0.1)}>
               &amp;
             </motion.div>
-            <motion.div
-              className="bg-person-block groom-block"
-              {...scrollTextSoft(0.12)}
-            >
-              <h3 className="bg-person-name">Muhamad Ichsan, S.P.</h3>
-              <p className="bg-person-parent">
+
+            <div className="bg-person-block groom-block">
+              <motion.h3 className="bg-person-name" {...textReveal(0.12)}>
+                Muhamad Ichsan, S.P.
+              </motion.h3>
+              <p className="bg-person-parent" {...textReveal(0.18)}>
                 Anak Kedua dari
                 <br />
                 Bapak. H. Ahmad Mufti, S.Pd. &amp; Ibu Hj. Aminah, S.Pd
@@ -312,20 +333,22 @@ export default function DetailUndangan() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-ig-button"
+                {...textReveal(0.24)}
               >
                 <FaInstagram className="icon" />
                 @isan_alfatih
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Save The Date */}
       <section className="std-container">
-        <motion.h2 className="std-main-title" {...scrollTextSoft(0)}>
+        <motion.h2 className="std-main-title" {...textReveal(0)}>
           Save The Date
         </motion.h2>
+
         <div className="std-countdown-wrapper">
           <img
             src="/images/countdown.webp"
@@ -334,7 +357,7 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="std-countdown-content">
-            <motion.div className="std-timer-row" {...scrollTextSoft(0.06)}>
+            <div className="std-timer-row" {...textReveal(0.08)}>
               <div className="std-time-box">
                 <span className="std-number">{timeLeft.days}</span>
                 <span className="std-label">DAYS</span>
@@ -354,52 +377,68 @@ export default function DetailUndangan() {
                 <span className="std-number">{timeLeft.seconds}</span>
                 <span className="std-label">SECS</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
         {/* Event Section */}
-        <motion.div className="std-event-card" {...scrollTextSoft(0.1)}>
+        <div className="std-event-card">
           <div className="std-card-inner-border">
             <div className="std-event-section">
-              <h3 className="std-event-title">AKAD NIKAH</h3>
-              <p className="std-event-day">Sabtu, 09 Januari 2027</p>
-              <p className="std-event-time">
+              <motion.h3 className="std-event-title" {...textReveal(0)}>
+                AKAD NIKAH
+              </motion.h3>
+              <p className="std-event-day" {...textReveal(0.06)}>
+                Sabtu, 09 Januari 2027
+              </p>
+              <p className="std-event-time" {...textReveal(0.12)}>
                 <FaClock className="std-time-icon" />
                 <span>Pukul: 08.00 WIB</span>
               </p>
             </div>
+
             <div className="std-divider-line"></div>
+
             <div className="std-event-section">
-              <h3 className="std-event-title">RESEPSI</h3>
-              <p className="std-event-day">Sabtu, 09 Januari 2027</p>
-              <p className="std-event-time">
+              <motion.h3 className="std-event-title" {...textReveal(0.08)}>
+                RESEPSI
+              </motion.h3>
+              <p className="std-event-day" {...textReveal(0.14)}>
+                Sabtu, 09 Januari 2027
+              </p>
+              <p className="std-event-time" {...textReveal(0.2)}>
                 <FaClock className="std-time-icon" />
                 <span>Pukul:10.00 WIB - Selesai</span>
               </p>
             </div>
+
             <div className="std-divider-line"></div>
+
             <div className="std-location-box">
-              <p className="std-loc-title">Lokasi Acara</p>
-              <p className="std-loc-name">
+              <motion.p className="std-loc-title" {...textReveal(0.1)}>
+                Lokasi Acara
+              </motion.p>
+              <p className="std-loc-name" {...textReveal(0.16)}>
                 Gg Laskar, RT. 015 RW. 006, Kel. Bojong Pondok Terong, Kec.
                 Cipayung, Depok
               </p>
-              <p className="std-loc-address">
+              <p className="std-loc-address" {...textReveal(0.22)}>
                 Rumah gerbang Hijau dibawah Sutet Laskar
               </p>
             </div>
+
             <a
               href="https://maps.app.goo.gl/HUKxYanEoke8ooU39"
               target="_blank"
               rel="noopener noreferrer"
               className="std-maps-btn"
+              {...textReveal(0.26)}
             >
               <FaMapMarkerAlt />
               Buka Google Maps
             </a>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Wedding gift */}
@@ -412,19 +451,19 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="wg-hero-content">
-            <motion.h2 className="wg-main-title" {...scrollTextSoft(0)}>
+            <motion.h2 className="wg-main-title" {...textReveal(0)}>
               Wedding Gift
             </motion.h2>
-            <motion.p className="wg-description" {...scrollTextSoft(0.06)}>
+            <p className="wg-description" {...textReveal(0.08)}>
               Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
               Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi
               kado secara cashless.
-            </motion.p>
+            </p>
             {!hideBtn && (
               <motion.button
                 className="wg-toggle-btn"
                 onClick={handleShowGift}
-                {...scrollTextSoft(0.12)}
+                {...textReveal(0.16)}
               >
                 <FaMoneyCheckAlt className="icon" /> Klik Disini
               </motion.button>
@@ -520,18 +559,17 @@ export default function DetailUndangan() {
               decoding="async"
             />
           </div>
-          <motion.div className="rsvp-header-text" {...scrollTextSoft(0)}>
-            <h2 className="rsvp-title">Wishes</h2>
-            <p className="rsvp-subtitle">
+          <div className="rsvp-header-text">
+            <motion.h2 className="rsvp-title" {...textReveal(0)}>
+              Wishes
+            </motion.h2>
+            <motion.p className="rsvp-subtitle" {...textReveal(0.08)}>
               Berikan doa dan ucapan terbaik untuk kami.
-            </p>
-          </motion.div>
+            </motion.p>
+          </div>
         </div>
-        <motion.form
-          className="rsvp-form"
-          onSubmit={handleSubmit}
-          {...scrollTextSoft(0.06)}
-        >
+
+        <form className="rsvp-form" onSubmit={handleSubmit}>
           <div className="rsvp-input-group">
             <input
               type="text"
@@ -552,7 +590,9 @@ export default function DetailUndangan() {
               className="rsvp-textarea-msg"
             ></textarea>
           </div>
-          <p className="rsvp-label-status">Konfirmasi Kehadiran</p>
+          <p className="rsvp-label-status" {...textReveal(0.06)}>
+            Konfirmasi Kehadiran
+          </p>
           <div className="rsvp-status-buttons">
             <button
               type="button"
@@ -572,7 +612,8 @@ export default function DetailUndangan() {
           <button type="submit" className="rsvp-submit-btn">
             Kirim Ucapan
           </button>
-        </motion.form>
+        </form>
+
         <div className="rsvp-wishes-scroll-container">
           <div className="rsvp-wishes-list">
             {wishes.length === 0 ? (
@@ -611,31 +652,39 @@ export default function DetailUndangan() {
             className="closing-bg-image"
             decoding="async"
           />
-          <motion.div className="closing-content" {...scrollFade(0.06)}>
-            <h2 className="closing-title">Terima Kasih</h2>
-            <p className="closing-desc">
+          <div className="closing-content">
+            <motion.h2 className="closing-title" {...textReveal(0)}>
+              Terima Kasih
+            </motion.h2>
+            <p className="closing-desc" {...textReveal(0.08)}>
               Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila
               Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada
               kami.
             </p>
-            <p className="closing-salam">
+            <p className="closing-salam" {...textReveal(0.14)}>
               Wassalamu’alaikum warahmatullahi wabarakatuh
             </p>
             <div className="closing-family">
-              <p className="closing-label">Kami yang berbahagia</p>
-              <h3 className="closing-names">Risma &amp; Ichsan</h3>
+              <motion.p className="closing-label" {...textReveal(0.2)}>
+                Kami yang berbahagia
+              </motion.p>
+              <motion.h3 className="closing-names" {...textReveal(0.26)}>
+                Risma &amp; Ichsan
+              </motion.h3>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Footer Section */}
       <section className="footer-section">
-        <p className="footer-made">Specially made by</p>
-        <h2 className="footer-brand">
+        <p className="footer-made" {...textReveal(0)}>
+          Specially made by
+        </p>
+        <h2 className="footer-brand" {...textReveal(0.08)}>
           Dessy.<span>FYD</span>
         </h2>
-        <p className="footer-contact">
+        <p className="footer-contact" {...textReveal(0.14)}>
           Specially crafted to bring your dream invitation into reality.
         </p>
         <div className="footer-socials">

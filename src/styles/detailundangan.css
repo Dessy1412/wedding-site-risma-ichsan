@@ -678,10 +678,10 @@
   flex-direction: column;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   text-align: left;
-  animation: fadeUpCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* animation: fadeUpCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; */
 }
 
-@keyframes fadeUpCard {
+/* @keyframes fadeUpCard {
   from {
     opacity: 0;
     transform: translate3d(0, 14px, 0);
@@ -690,7 +690,7 @@
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-}
+} */
 
 .wg-card-header {
   display: flex;
