@@ -328,7 +328,6 @@
   padding: 0.2rem 0.7rem;
   border-radius: 50px;
   font-family: var(--font-body);
-  /* font-size: clamp(0.65rem, 1.7vw, 0.75rem); */
   font-size: clamp(0.7rem, 1.8vw, 0.78rem);
   text-decoration: none;
   gap: 0.4rem;
@@ -1188,7 +1187,7 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* --- STAGGER RINGAN (AMAN UNTUK POSISI LAYOUT) --- */
+/* --- ANIMASI TEKS RINGAN & AMAN UNTUK LAYOUT --- */
 @keyframes fadeOnly {
   from {
     opacity: 0;
@@ -1198,7 +1197,7 @@
   }
 }
 
-@keyframes gentleLift {
+@keyframes textLift {
   from {
     opacity: 0;
     transform: translate3d(0, 10px, 0);
@@ -1230,63 +1229,66 @@
   }
 }
 
-/* 1. Hero: pakai fadeOnly pada elemen posisi tengah */
+/* 1. Hero: pakai fadeOnly agar posisi translate3d(-50%, ...) tidak geser */
 .hero-container.is-visible .hero-names-box {
-  animation: fadeOnly 0.65s ease-out 0.1s both;
+  animation: fadeOnly 0.6s ease-out 0.08s both;
 }
 .hero-container.is-visible .hero-date-box {
-  animation: fadeOnly 0.65s ease-out 0.25s both;
+  animation: fadeOnly 0.6s ease-out 0.18s both;
 }
 .hero-container.is-visible .hero-initials {
-  animation: fadeOnly 0.65s ease-out 0.35s both;
+  animation: fadeOnly 0.6s ease-out 0.24s both;
 }
 
 /* 2. Quran */
 .quran-container.is-visible .quran-initials {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 .quran-container.is-visible .quran-text {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 .quran-container.is-visible .quran-source {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 /* 3. Bride & Groom */
-.bg-section-container.is-visible .bg-header-box {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+.bg-section-container.is-visible .bg-main-title {
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+.bg-section-container.is-visible .bg-opening-text {
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .bg-section-container.is-visible .bride-block {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 .bg-section-container.is-visible .bg-ampersand {
-  animation: gentleLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 .bg-section-container.is-visible .groom-block {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
 }
 
 /* 4. Save The Date */
 .std-container.is-visible .std-main-title {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
-.std-container.is-visible .std-countdown-wrapper {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+.std-container.is-visible .std-timer-row {
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .std-container.is-visible .std-event-card {
-  animation: gentleLift 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: textLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 /* 5. Wedding Gift */
 .wg-container.is-visible .wg-main-title {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 .wg-container.is-visible .wg-description {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
 }
 .wg-container.is-visible .wg-toggle-btn:not(.fade-out) {
   animation:
-    gentleLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both,
+    textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both,
     gentlePulseBtn 2.4s ease-in-out 0.85s infinite;
 }
 
@@ -1298,19 +1300,20 @@
 }
 
 /* 6. RSVP */
-.rsvp-container.is-visible .rsvp-top-row {
-  animation: gentleLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+.rsvp-container.is-visible .rsvp-title,
+.rsvp-container.is-visible .rsvp-subtitle {
+  animation: textLift 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 .rsvp-container.is-visible .rsvp-form {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 .rsvp-container.is-visible .rsvp-wishes-scroll-container {
-  animation: gentleLift 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  animation: textLift 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
-/* 7. Closing: pakai fadeOnly pada .closing-content agar tetap di tengah */
+/* 7. Closing: pakai fadeOnly agar posisi tengah tetap presisi */
 .closing-container.is-visible .closing-content {
-  animation: fadeOnly 0.7s ease-out 0.1s both;
+  animation: fadeOnly 0.65s ease-out 0.1s both;
 }
 
 @media screen and (min-width: 768px) {

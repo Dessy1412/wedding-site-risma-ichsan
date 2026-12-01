@@ -23,15 +23,17 @@ export default function DetailUndangan() {
   const [status, setStatus] = useState("");
   const [wishes, setWishes] = useState([]);
 
-  // --- 1. SINGLE INTERSECTION OBSERVER DENGAN TIMEOUT (OPTIMASI PERFORMA) ---
+  // --- 1. PASTIKAN SELALU MULAI DARI PALING ATAS (HERO) ---
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     const sections = document.querySelectorAll(
       ".detail-undangan-wrapper section",
     );
 
-    // Tampilkan hero segera saat halaman dibuka
     const hero = document.querySelector(".hero-container");
     if (hero) hero.classList.add("is-visible");
 
@@ -46,8 +48,8 @@ export default function DetailUndangan() {
       },
       {
         root: null,
-        rootMargin: "0px 0px -8% 0px",
-        threshold: 0.08,
+        rootMargin: "0px 0px -5% 0px",
+        threshold: 0.05,
       },
     );
 
@@ -74,6 +76,7 @@ export default function DetailUndangan() {
         });
     }
   }, []);
+
   const toggleMusic = () => {
     if (!audioRef.current) return;
 
@@ -83,7 +86,7 @@ export default function DetailUndangan() {
         .then(() => {
           setIsPlaying(true);
         })
-        .catch((err) => {
+        .catch(() => {
           setIsPlaying(false);
         });
     } else {
@@ -115,6 +118,7 @@ export default function DetailUndangan() {
       console.error(error);
     }
   };
+
   useEffect(() => {
     const unsubscribe = listenRSVP((data) => {
       setWishes(data);
@@ -210,7 +214,7 @@ export default function DetailUndangan() {
             src="/images/bghero.webp"
             alt="Hero Background Undangan"
             className="hero-image"
-            // loading="lazy"
+            decoding="async"
           />
           <div className="hero-content">
             <div className="hero-names-box">
@@ -238,7 +242,7 @@ export default function DetailUndangan() {
             src="/images/bgquran.webp"
             alt="Quran Background"
             className="quran-image"
-            // loading="lazy"
+            decoding="async"
           />
           <div className="quran-content">
             <div className="quran-initials">RI</div>
@@ -256,7 +260,7 @@ export default function DetailUndangan() {
       {/* Bride Groom Section */}
       <section className="bg-section-container">
         <div className="bg-header-box">
-          <h2 className="bg-main-title">Bride & Groom</h2>
+          <h2 className="bg-main-title">Bride &amp; Groom</h2>
           <p className="bg-opening-text">
             Assalamu’alaikum Warahmatullahi Wabarakatuh
             <br />
@@ -271,7 +275,6 @@ export default function DetailUndangan() {
             alt="Bride and Groom Background"
             className="bg-card-image"
             decoding="async"
-            // loading="lazy"
           />
           <div className="bg-card-content">
             <div className="bg-person-block bride-block">
@@ -279,7 +282,7 @@ export default function DetailUndangan() {
               <p className="bg-person-parent">
                 Anak Kedua dari
                 <br />
-                Bapak Rosadi & Ibu Maimunah (Alm)
+                Bapak Rosadi &amp; Ibu Maimunah (Alm)
               </p>
               <a
                 href="https://www.instagram.com/rismaindriiyanii/"
@@ -291,13 +294,13 @@ export default function DetailUndangan() {
                 @rismaindriiyanii
               </a>
             </div>
-            <div className="bg-ampersand">&</div>
+            <div className="bg-ampersand">&amp;</div>
             <div className="bg-person-block groom-block">
               <h3 className="bg-person-name">Muhamad Ichsan, S.P.</h3>
               <p className="bg-person-parent">
                 Anak Kedua dari
                 <br />
-                Bapak. H. Ahmad Mufti, S.Pd. & Ibu Hj. Aminah, S.Pd
+                Bapak. H. Ahmad Mufti, S.Pd. &amp; Ibu Hj. Aminah, S.Pd
               </p>
               <a
                 href="https://www.instagram.com/isan_alfatih/"
@@ -321,7 +324,7 @@ export default function DetailUndangan() {
             src="/images/countdown.webp"
             alt="Countdown Frame"
             className="std-countdown-image"
-            // loading="lazy"
+            decoding="async"
           />
           <div className="std-countdown-content">
             <div className="std-timer-row">
@@ -364,7 +367,6 @@ export default function DetailUndangan() {
               <h3 className="std-event-title">RESEPSI</h3>
               <p className="std-event-day">Sabtu, 09 Januari 2027</p>
               <p className="std-event-time">
-                {" "}
                 <FaClock className="std-time-icon" />
                 <span>Pukul:10.00 WIB - Selesai</span>
               </p>
@@ -400,7 +402,7 @@ export default function DetailUndangan() {
             src="/images/weddinggift.webp"
             alt="Wedding Gift Curtain"
             className="wg-hero-image"
-            loading="lazy"
+            decoding="async"
           />
           <div className="wg-hero-content">
             <h2 className="wg-main-title">Wedding Gift</h2>
@@ -432,7 +434,7 @@ export default function DetailUndangan() {
                     src="/images/mandirilogo.png"
                     alt="bank"
                     className="wg-bank-logo"
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -455,7 +457,7 @@ export default function DetailUndangan() {
                     src="/images/brilogo.png"
                     alt="bank"
                     className="wg-bank-logo"
-                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -503,7 +505,7 @@ export default function DetailUndangan() {
               src="/images/rsvp.webp"
               alt="RSVP Envelope"
               className="rsvp-envelope-img"
-              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="rsvp-header-text">
@@ -591,7 +593,7 @@ export default function DetailUndangan() {
             src="/images/closingbg1.webp"
             alt="Closing Background"
             className="closing-bg-image"
-            loading="lazy"
+            decoding="async"
           />
           <div className="closing-content">
             <h2 className="closing-title">Terima Kasih</h2>
@@ -605,7 +607,7 @@ export default function DetailUndangan() {
             </p>
             <div className="closing-family">
               <p className="closing-label">Kami yang berbahagia</p>
-              <h3 className="closing-names">Risma & Ichsan</h3>
+              <h3 className="closing-names">Risma &amp; Ichsan</h3>
             </div>
           </div>
         </div>
@@ -618,7 +620,6 @@ export default function DetailUndangan() {
           Dessy.<span>FYD</span>
         </h2>
         <p className="footer-contact">
-          {" "}
           Specially crafted to bring your dream invitation into reality.
         </p>
         <div className="footer-socials">
