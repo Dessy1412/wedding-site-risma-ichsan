@@ -1,18 +1,27 @@
 .cover-container {
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
   padding: 2rem 1.5rem;
   text-align: center;
   box-sizing: border-box;
+  opacity: 1;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
 }
-/* Bagian Header */
+
+.cover-container.fade-out {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  pointer-events: none;
+}
+
 .cover-header {
   margin-top: 1rem;
 }
@@ -20,17 +29,20 @@
 .cover-subtitle {
   font-family: var(--font-heading);
   font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-  line-height: 1rem;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.25em;
   color: var(--color-primary);
 }
+
 .cover-names {
   font-family: var(--font-script-secon);
   font-size: clamp(2.3rem, 7vw, 3.2rem);
+  line-height: 1.2;
   color: var(--color-primary);
   font-weight: 300;
 }
+
 .cover-envelope-wrapper {
   display: flex;
   flex-direction: column;
@@ -39,38 +51,49 @@
   position: relative;
   width: 100%;
   max-width: 380px;
-  margin: 0.1rem 0;
+  margin: 0.25rem 0;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+
 .cover-image {
   width: 100%;
   height: auto;
   display: block;
   object-fit: cover;
 }
+
 .cover-instruction {
   position: absolute;
   top: 75%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   font-family: var(--font-body);
-  font-size: clamp(0.85rem, 1.5vw, 0.5rem);
+  font-size: clamp(0.8rem, 2.2vw, 0.9rem);
   font-style: italic;
   color: var(--color-text-light);
   z-index: 10;
   width: 100%;
   text-align: center;
+  pointer-events: none;
 }
-/* Bagian Tamu */
+
+.cover-instruction span {
+  display: inline-block;
+  will-change: transform;
+}
+
 .cover-guest-section {
   margin-bottom: 1rem;
 }
+
 .cover-guest-salutation {
   font-size: clamp(0.85rem, 2.2vw, 1rem);
   color: var(--color-text);
   opacity: 0.85;
   margin-bottom: 1rem;
 }
+
 .cover-guest-name {
   font-family: var(--font-heading);
   font-size: clamp(1.1rem, 3.5vw, 1.4rem);
@@ -78,6 +101,7 @@
   font-weight: 600;
   margin-bottom: 1rem;
 }
+
 .cover-note {
   font-size: clamp(0.8rem, 1.8vw, 0.9rem);
   font-style: italic;
@@ -85,60 +109,54 @@
   opacity: 0.7;
 }
 
-/* --- ANIMASI RINGAN BERIRAMA (STAGGERED FADE-IN) --- */
+/* Sembunyikan teks sementara (< 350ms) sampai font siap */
+.cover-container.is-loading .cover-header,
+.cover-container.is-loading .cover-guest-section,
+.cover-container.is-loading .cover-instruction {
+  opacity: 0;
+}
+
+/* Jalankan animasi hanya setelah font siap */
+.cover-container.is-ready .cover-header {
+  animation: fadeInDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cover-container.is-ready .cover-guest-section {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.cover-container.is-ready .cover-instruction span {
+  animation: softPulse 2.2s infinite ease-in-out;
+}
 
 @keyframes fadeInDown {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translate3d(0, -16px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes softPulse {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
+  0%,
+  100% {
+    transform: scale(1);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: scale(1.04);
   }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
-/* 1. Header (Judul & Nama Pengantin) muncul pertama dari atas */
-.cover-header {
-  animation: fadeInDown 0.8s ease-out forwards;
-}
-
-/* 2. Amplop/Gambar muncul menyusul dari bawah (jeda 0.3 detik) */
-/* .cover-envelope-wrapper {
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out 0.3s forwards;
-} */
-
-/* 3. Teks instruksi di amplop berdenyut lembut */
-.cover-instruction {
-  animation: softPulse 2s infinite ease-in-out;
-}
-
-/* 4. Bagian Nama Tamu muncul terakhir dari bawah (jeda 0.6 detik) */
-.cover-guest-section {
-  opacity: 0;
-  animation: fadeInUp 0.8s ease-out 0.6s forwards;
 }

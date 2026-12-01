@@ -24,51 +24,16 @@ export default function DetailUndangan() {
   const [wishes, setWishes] = useState([]);
 
   // --- 1. SINGLE INTERSECTION OBSERVER DENGAN TIMEOUT (OPTIMASI PERFORMA) ---
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     const sections = document.querySelectorAll(
-  //       ".detail-undangan-wrapper section",
-  //     );
-
-  //     const observerOptions = {
-  //       root: null,
-  //       rootMargin: "0px",
-  //       threshold: 0.15,
-  //     };
-
-  //     const observerCallback = (entries, observer) => {
-  //       entries.forEach((entry) => {
-  //         if (entry.isIntersecting) {
-  //           entry.target.classList.add("is-visible");
-  //         }
-  //       });
-  //     };
-
-  //     const observer = new IntersectionObserver(
-  //       observerCallback,
-  //       observerOptions,
-  //     );
-
-  //     sections.forEach((sec) => observer.observe(sec));
-
-  //     return () => {
-  //       sections.forEach((sec) => observer.unobserve(sec));
-  //     };
-  //   }, 100);
-
-  //   return () => clearTimeout(timer);
-  // }, []);
-  // Reset scroll ke paling atas saat masuk ke halaman detail
-  // Reset scroll ke paling atas saat masuk ke halaman detail
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, []);
+    window.scrollTo(0, 0);
 
-  // --- 1. SINGLE INTERSECTION OBSERVER ---
-  useEffect(() => {
     const sections = document.querySelectorAll(
       ".detail-undangan-wrapper section",
     );
+
+    // Tampilkan hero segera saat halaman dibuka
+    const hero = document.querySelector(".hero-container");
+    if (hero) hero.classList.add("is-visible");
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
@@ -81,12 +46,16 @@ export default function DetailUndangan() {
       },
       {
         root: null,
-        rootMargin: "0px 0px -10% 0px",
-        threshold: 0.1,
+        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.08,
       },
     );
 
-    sections.forEach((sec) => observer.observe(sec));
+    sections.forEach((sec) => {
+      if (!sec.classList.contains("hero-container")) {
+        observer.observe(sec);
+      }
+    });
 
     return () => observer.disconnect();
   }, []);
@@ -301,6 +270,7 @@ export default function DetailUndangan() {
             src="/images/bgbride.webp"
             alt="Bride and Groom Background"
             className="bg-card-image"
+            decoding="async"
             // loading="lazy"
           />
           <div className="bg-card-content">
@@ -411,7 +381,7 @@ export default function DetailUndangan() {
               </p>
             </div>
             <a
-              href="https://maps.google.com"
+              href="https://maps.app.goo.gl/HUKxYanEoke8ooU39"
               target="_blank"
               rel="noopener noreferrer"
               className="std-maps-btn"
@@ -635,7 +605,7 @@ export default function DetailUndangan() {
             </p>
             <div className="closing-family">
               <p className="closing-label">Kami yang berbahagia</p>
-              <h3 className="closing-names">Risma & Ikhsan</h3>
+              <h3 className="closing-names">Risma & Ichsan</h3>
             </div>
           </div>
         </div>
