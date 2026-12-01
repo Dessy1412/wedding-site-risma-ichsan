@@ -22,9 +22,20 @@
   pointer-events: none;
 }
 
+/* Selama font/gambar belum siap: semua disembunyikan (tidak ada font berubah) */
+.cover-container.is-loading .cover-header,
+.cover-container.is-loading .cover-envelope-wrapper,
+.cover-container.is-loading .cover-guest-section {
+  opacity: 0;
+  animation: none;
+}
+
 .cover-header {
   margin-top: 1rem;
-  animation: fadeInDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cover-container.is-ready .cover-header {
+  animation: fadeInDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cover-subtitle {
@@ -41,7 +52,7 @@
   font-size: clamp(2.3rem, 7vw, 3.2rem);
   line-height: 1.2;
   color: var(--color-primary);
-  font-weight: 300;
+  font-weight: 400; /* Pinyon Script hanya punya 400 */
 }
 
 .cover-envelope-wrapper {
@@ -55,6 +66,10 @@
   margin: 0.25rem 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.cover-container.is-ready .cover-envelope-wrapper {
+  animation: fadeIn 0.6s ease 0.1s both;
 }
 
 .cover-image {
@@ -87,7 +102,10 @@
 
 .cover-guest-section {
   margin-bottom: 1rem;
-  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.cover-container.is-ready .cover-guest-section {
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 .cover-guest-salutation {
@@ -110,6 +128,15 @@
   font-style: italic;
   color: var(--color-text);
   opacity: 0.7;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeInDown {
@@ -141,5 +168,11 @@
   }
   50% {
     transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-container * {
+    animation-duration: 0.01ms !important;
   }
 }

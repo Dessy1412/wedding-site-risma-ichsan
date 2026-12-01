@@ -1291,3 +1291,84 @@
     font-size: 1.2rem;
   }
 }
+
+/* Cegah scroll "loncat" saat ada perubahan tinggi konten */
+html {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}
+
+.detail-undangan-wrapper {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* Layar loading sebelum font & gambar siap (warna sama dengan cover, jadi mulus) */
+.detail-loader {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.detail-loader-spinner {
+  width: 26px;
+  height: 26px;
+  border: 2px solid rgba(78, 86, 52, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: detailSpin 0.8s linear infinite;
+}
+
+@keyframes detailSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pembungkus tombol yang dianimasikan (transform animasi terpisah dari hover tombol) */
+.motion-wrap-center {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Elemen teks yang dianimasikan: render lebih halus di HP */
+.hero-content > *,
+.quran-content > *,
+.bg-card-content *,
+.closing-content > * {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pinyon Script hanya punya weight 400 → hindari faux-weight yang bikin teks bergeser */
+.hero-bride,
+.hero-ampersand,
+.hero-groom,
+.hero-date-month,
+.hero-initials,
+.quran-initials,
+.bg-main-title,
+.bg-person-name,
+.bg-ampersand,
+.std-main-title,
+.wg-main-title,
+.rsvp-title,
+.closing-title {
+  font-weight: 400;
+}
+
+/* pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .detail-loader-spinner {
+    animation-duration: 2s;
+  }
+}
