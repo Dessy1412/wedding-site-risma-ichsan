@@ -246,7 +246,7 @@ export default function DetailUndangan({ audioRef: sharedAudioRef }) {
                     &amp;
                   </motion.span>
                   <motion.h1 className="hero-groom" {...reveal(0.24)}>
-                    Ikhsan
+                    Ichsan
                   </motion.h1>
                 </div>
 

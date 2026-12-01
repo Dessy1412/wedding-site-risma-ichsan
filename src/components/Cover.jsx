@@ -70,7 +70,7 @@ export default function Cover({ audioRef }) {
     >
       <div className="cover-header">
         <p className="cover-subtitle">THE WEDDING OF</p>
-        <h1 className="cover-names">Risma &amp; Ikhsan</h1>
+        <h1 className="cover-names">Risma &amp; Ichsan</h1>
       </div>
 
       <div className="cover-envelope-wrapper" onClick={handleOpen}>
