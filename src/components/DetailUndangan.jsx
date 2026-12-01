@@ -14,19 +14,25 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
-const scrollFade = {
+const heroFade = (delay = 0) => ({
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 0.45, delay, ease: "easeOut" },
+});
+
+const scrollFade = (delay = 0) => ({
   initial: { opacity: 0 },
   whileInView: { opacity: 1 },
-  transition: { duration: 0.55, ease: "easeOut" },
+  transition: { duration: 0.45, delay, ease: "easeOut" },
   viewport: { once: true, amount: "some" },
-};
+});
 
-const scrollTextUp = {
-  initial: { opacity: 0, y: 12 },
+const scrollTextSoft = (delay = 0) => ({
+  initial: { opacity: 0, y: 8 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] },
   viewport: { once: true, amount: "some" },
-};
+});
 
 export default function DetailUndangan() {
   const audioRef = useRef(null);
@@ -38,12 +44,18 @@ export default function DetailUndangan() {
   const [status, setStatus] = useState("");
   const [wishes, setWishes] = useState([]);
 
-  // --- 1. SELALU MULAI DARI PALING ATAS (HERO) ---
+  // --- 1. KUNCI POSISI AWAL DI HERO (PALING ATAS) ---
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    const rafId = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    });
+
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   // --- 2. AUDIO AUTOPLAY ---
@@ -198,30 +210,18 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="hero-content">
-            <motion.div className="hero-names-box" {...scrollFade}>
+            <motion.div className="hero-names-box" {...heroFade(0.05)}>
               <p className="hero-subtitle">THE WEDDING OF</p>
               <h1 className="hero-bride">Risma</h1>
               <span className="hero-ampersand">&amp;</span>
               <h1 className="hero-groom">Ikhsan</h1>
             </motion.div>
-            <motion.div
-              className="hero-date-box"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.div className="hero-date-box" {...heroFade(0.12)}>
               <span className="hero-date-day">09</span>
               <span className="hero-date-month">Januari</span>
               <span className="hero-date-year">2027</span>
             </motion.div>
-            <motion.div
-              className="hero-initials"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.div className="hero-initials" {...heroFade(0.18)}>
               <span>RI</span>
             </motion.div>
           </div>
@@ -238,36 +238,16 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="quran-content">
-            <motion.div className="quran-initials" {...scrollTextUp}>
+            <motion.div className="quran-initials" {...scrollTextSoft(0)}>
               RI
             </motion.div>
-            <motion.p
-              className="quran-text"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.p className="quran-text" {...scrollTextSoft(0.06)}>
               &quot;Dan di antara tanda-tanda (kebesaran)-Nyalah ialah Dia
               menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar
               kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan
               di antaramu rasa kasih dan sayang.&quot;
             </motion.p>
-            <motion.p
-              className="quran-source"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.18,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.p className="quran-source" {...scrollTextSoft(0.12)}>
               Q.S Ar-Rum : 21
             </motion.p>
           </div>
@@ -276,7 +256,7 @@ export default function DetailUndangan() {
 
       {/* Bride Groom Section */}
       <section className="bg-section-container">
-        <motion.div className="bg-header-box" {...scrollTextUp}>
+        <motion.div className="bg-header-box" {...scrollTextSoft(0)}>
           <h2 className="bg-main-title">Bride &amp; Groom</h2>
           <p className="bg-opening-text">
             Assalamu’alaikum Warahmatullahi Wabarakatuh
@@ -296,7 +276,7 @@ export default function DetailUndangan() {
           <div className="bg-card-content">
             <motion.div
               className="bg-person-block bride-block"
-              {...scrollTextUp}
+              {...scrollTextSoft(0)}
             >
               <h3 className="bg-person-name">Risma Indriyani, S. Pd.</h3>
               <p className="bg-person-parent">
@@ -314,29 +294,12 @@ export default function DetailUndangan() {
                 @rismaindriiyanii
               </a>
             </motion.div>
-            <motion.div
-              className="bg-ampersand"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.div className="bg-ampersand" {...scrollTextSoft(0.06)}>
               &amp;
             </motion.div>
             <motion.div
               className="bg-person-block groom-block"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.16,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: "some" }}
+              {...scrollTextSoft(0.12)}
             >
               <h3 className="bg-person-name">Muhamad Ichsan, S.P.</h3>
               <p className="bg-person-parent">
@@ -360,7 +323,7 @@ export default function DetailUndangan() {
 
       {/* Save The Date */}
       <section className="std-container">
-        <motion.h2 className="std-main-title" {...scrollTextUp}>
+        <motion.h2 className="std-main-title" {...scrollTextSoft(0)}>
           Save The Date
         </motion.h2>
         <div className="std-countdown-wrapper">
@@ -371,7 +334,7 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="std-countdown-content">
-            <motion.div className="std-timer-row" {...scrollTextUp}>
+            <motion.div className="std-timer-row" {...scrollTextSoft(0.06)}>
               <div className="std-time-box">
                 <span className="std-number">{timeLeft.days}</span>
                 <span className="std-label">DAYS</span>
@@ -396,7 +359,7 @@ export default function DetailUndangan() {
         </div>
 
         {/* Event Section */}
-        <motion.div className="std-event-card" {...scrollTextUp}>
+        <motion.div className="std-event-card" {...scrollTextSoft(0.1)}>
           <div className="std-card-inner-border">
             <div className="std-event-section">
               <h3 className="std-event-title">AKAD NIKAH</h3>
@@ -449,20 +412,10 @@ export default function DetailUndangan() {
             decoding="async"
           />
           <div className="wg-hero-content">
-            <motion.h2 className="wg-main-title" {...scrollTextUp}>
+            <motion.h2 className="wg-main-title" {...scrollTextSoft(0)}>
               Wedding Gift
             </motion.h2>
-            <motion.p
-              className="wg-description"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              viewport={{ once: true, amount: "some" }}
-            >
+            <motion.p className="wg-description" {...scrollTextSoft(0.06)}>
               Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
               Namun jika memberi adalah ungkapan tanda kasih, Anda dapat memberi
               kado secara cashless.
@@ -471,14 +424,7 @@ export default function DetailUndangan() {
               <motion.button
                 className="wg-toggle-btn"
                 onClick={handleShowGift}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.18,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                viewport={{ once: true, amount: "some" }}
+                {...scrollTextSoft(0.12)}
               >
                 <FaMoneyCheckAlt className="icon" /> Klik Disini
               </motion.button>
@@ -574,7 +520,7 @@ export default function DetailUndangan() {
               decoding="async"
             />
           </div>
-          <motion.div className="rsvp-header-text" {...scrollTextUp}>
+          <motion.div className="rsvp-header-text" {...scrollTextSoft(0)}>
             <h2 className="rsvp-title">Wishes</h2>
             <p className="rsvp-subtitle">
               Berikan doa dan ucapan terbaik untuk kami.
@@ -584,7 +530,7 @@ export default function DetailUndangan() {
         <motion.form
           className="rsvp-form"
           onSubmit={handleSubmit}
-          {...scrollTextUp}
+          {...scrollTextSoft(0.06)}
         >
           <div className="rsvp-input-group">
             <input
@@ -665,7 +611,7 @@ export default function DetailUndangan() {
             className="closing-bg-image"
             decoding="async"
           />
-          <motion.div className="closing-content" {...scrollFade}>
+          <motion.div className="closing-content" {...scrollFade(0.06)}>
             <h2 className="closing-title">Terima Kasih</h2>
             <p className="closing-desc">
               Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila
