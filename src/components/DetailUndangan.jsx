@@ -539,8 +539,8 @@ export default function DetailUndangan({ audioRef: sharedAudioRef }) {
                       <p className="wg-acc-name">a.n. Muhamad Ichsan</p>
                       <p className="wg-phone">+6285813903109</p>
                       <p className="wg-address">
-                        Gg Laskar, Kel. Bojong Pondok Terong, Kec. Cipayung,
-                        Depok
+                        Gg Laskar, RT. 015 RW. 006, Kel. Bojong Pondok Terong,
+                        Kec. Cipayung, Depok (Depan warung Mama Abid)
                       </p>
                     </div>
                     <div className="wg-card-right">
@@ -551,7 +551,7 @@ export default function DetailUndangan({ audioRef: sharedAudioRef }) {
                     className="wg-copy-btn"
                     onClick={() =>
                       copyText(
-                        "Gg Laskar, Kel. Bojong Pondok Terong, Kec. Cipayung, Depok",
+                        "Gg Laskar, RT. 015 RW. 006, Kel. Bojong Pondok Terong, Kec. Cipayung, Depok (Depan warung Mama Abid)",
                       )
                     }
                   >
